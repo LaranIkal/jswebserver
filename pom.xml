@@ -16,11 +16,11 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <jetty.version>12.1.14</jetty.version>
-        <graalvm.version>25.4.4.1.1</graalvm.version>
+        <graalvm.version>25.6.5.1</graalvm.version>
     </properties>
 
     <dependencies>
-        <!-- Jetty HTTP server -->
+        <!-- Jetty HTTP server, activating jetty-server to avoid relying on transitive dependencie -->
         <dependency>
             <groupId>org.eclipse.jetty</groupId>
             <artifactId>jetty-server</artifactId>
@@ -83,7 +83,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.6.0</version>
+                <version>3.6.1</version>
             </plugin>
 
             <!-- Standard JAR packaging -->
@@ -131,6 +131,11 @@
                                         <exclude>META-INF/*.SF</exclude>
                                         <exclude>META-INF/*.DSA</exclude>
                                         <exclude>META-INF/*.RSA</exclude>
+                                        <exclude>META-INF/MANIFEST.MF</exclude>
+                                        <!-- Remove Java module descriptors -->
+                                        <exclude>module-info.class</exclude>
+                                        <exclude>**/module-info.class</exclude>
+                                        <exclude>META-INF/versions/**/module-info.class</exclude>                                        
                                     </excludes>
                                 </filter>
                             </filters>

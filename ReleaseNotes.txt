@@ -1,4 +1,8 @@
 
+==>>> 2026/December/03 --- Version 1.1 - Release 1
+  - Updated GraalVM to work with JDK 25 latest release.
+  - Using source to cache JavaScript Source objects(files) to avoid reading and rebuilding the same source for every request.
+
 ==>>> 2026/September/27 --- Version 1.1 
   - Updated to work with JDK 25
   - GraalVM Polytglot engine loaded at the first time a .jss files is executed, then reuse it for context evaluation.
